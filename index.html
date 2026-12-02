@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--HEAD-START-->
+<title>Chalkhouse Strength Club</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Chalkhouse is a strength and conditioning club with 14 lifting platforms, coached classes from 5:30am and a recovery suite. Your first session is free.">
+<link rel="icon" type="image/svg+xml" href="images/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Archivo:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: chalk-white pages cut by full-bleed iron/photo bands; left-aligned
+   oversized condensed headlines; data (times, kilos, prices) set in mono.
+   Membership tiers are colour-coded like competition bumper plates. */
+:root {
+  color-scheme: light;
+  --chalk: #F1F2EE;
+  --chalk-2: #E3E5DF;
+  --iron: #12151A;
+  --iron-2: #1D2129;
+  --steel: #565D68;
+  --mist: #A7AEB8;
+  --cobalt: #2346F5;
+  --cobalt-deep: #1832C4;
+  --plate-green: #2E9E5B;
+  --plate-yellow: #F2C230;
+  --plate-red: #D83A34;
+  --line: rgba(18, 21, 26, .14);
+  --line-inv: rgba(241, 242, 238, .16);
+  --display: "Big Shoulders Display", "Arial Narrow", "Helvetica Neue Condensed", Impact, sans-serif;
+  --body: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --mono: "Spline Sans Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --gutter-l: max(20px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(20px, env(safe-area-inset-right, 0px));
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body {
+  margin: 0;
+  background: var(--chalk);
+  color: var(--iron);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img { display: block; max-width: 100%; }
+[hidden] { display: none !important; }
+a { color: inherit; }
+h1, h2, h3, p, ul, dl, dd, figure, blockquote { margin: 0; }
+ul { padding: 0; list-style: none; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; }
+.on-dark :focus-visible { outline-color: var(--chalk); }
+
+.wrap {
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+@media (min-width: 900px) {
+  .wrap { padding-left: max(40px, env(safe-area-inset-left, 0px)); padding-right: max(40px, env(safe-area-inset-right, 0px)); }
+}
+
+/* ---------- type ---------- */
+.display {
+  font-family: var(--display);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: .88;
+  letter-spacing: -.005em;
+  text-wrap: balance;
+}
+.h-xl { font-size: clamp(3.3rem, 11.5vw, 10.5rem); }
+.h-lg { font-size: clamp(2.8rem, 7vw, 6rem); }
+.h-md { font-size: clamp(2rem, 3.6vw, 3rem); line-height: .95; }
+.eyebrow {
+  font-family: var(--mono);
+  font-size: .76rem;
+  font-weight: 500;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--steel);
+}
+.on-dark .eyebrow { color: var(--mist); }
+.lede { font-size: clamp(1.05rem, 1.4vw, 1.22rem); max-width: 34em; color: var(--steel); }
+.on-dark .lede { color: var(--mist); }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .6em;
+  min-height: 52px; padding: 0 1.5em;
+  font-family: var(--body); font-weight: 600; font-size: .98rem; letter-spacing: .01em;
+  text-decoration: none; white-space: nowrap;
+  border: 1.5px solid transparent; border-radius: 2px; cursor: pointer;
+  transition: background-color .18s, color .18s, border-color .18s, transform .18s;
+}
+.btn .arr { transition: transform .2s; }
+.btn:hover .arr { transform: translateX(4px); }
+.btn-primary { background: var(--cobalt); color: #fff; }
+.btn-primary:hover { background: var(--cobalt-deep); }
+.btn-ghost { border-color: currentColor; background: transparent; }
+.btn-ghost:hover { background: var(--iron); color: var(--chalk); border-color: var(--iron); }
+.on-dark .btn-ghost:hover { background: var(--chalk); color: var(--iron); border-color: var(--chalk); }
+.btn-light { background: var(--chalk); color: var(--iron); }
+.btn-light:hover { background: #fff; }
+.btn-sm { min-height: 40px; padding: 0 1.05em; font-size: .88rem; }
+
+/* ---------- header ---------- */
+.site-head {
+  position: fixed; inset: 0 0 auto 0; z-index: 50;
+  padding-top: env(safe-area-inset-top, 0px);
+  color: var(--chalk);
+  transition: background-color .25s, color .25s, box-shadow .25s;
+}
+.site-head.solid { background: var(--chalk); color: var(--iron); box-shadow: 0 1px 0 var(--line); }
+.head-in { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 72px; }
+.logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
+.logo svg { width: 36px; height: 36px; flex: none; }
+.logo .disc { fill: currentColor; }
+.logo .hub, .logo .slash { fill: var(--iron); stroke: var(--iron); }
+.site-head.solid .logo .hub, .site-head.solid .logo .slash, .logo.on-chalk .hub, .logo.on-chalk .slash { fill: var(--chalk); stroke: var(--chalk); }
+.logo-word { font-family: var(--display); font-weight: 900; font-size: 1.7rem; letter-spacing: .02em; text-transform: uppercase; line-height: 1; }
+.nav { display: none; gap: 30px; }
+.nav a { font-size: .93rem; font-weight: 500; text-decoration: none; padding: 6px 0; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat; transition: background-size .2s; }
+.nav a:hover { background-size: 100% 1.5px; }
+.head-cta { display: none; }
+.menu-btn {
+  display: inline-flex; flex-direction: column; justify-content: center; gap: 6px;
+  width: 44px; height: 44px; padding: 0 9px; background: none; border: 0; cursor: pointer;
+}
+.menu-btn span { display: block; height: 2px; background: currentColor; transition: transform .2s; }
+.menu-btn[aria-expanded="true"] span:first-child { transform: translateY(4px) rotate(45deg); }
+.menu-btn[aria-expanded="true"] span:last-child { transform: translateY(-4px) rotate(-45deg); }
+.mobile-menu {
+  position: fixed; inset: 0; z-index: 40;
+  background: var(--iron); color: var(--chalk);
+  padding: calc(env(safe-area-inset-top, 0px) + 96px) var(--gutter-r) calc(env(safe-area-inset-bottom, 0px) + 28px) var(--gutter-l);
+  display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
+  overflow-y: auto;
+}
+.mobile-menu a.big { display: block; font-family: var(--display); font-weight: 900; font-size: clamp(2.6rem, 12vw, 4rem); line-height: 1.05; text-transform: uppercase; text-decoration: none; }
+body.menu-open { overflow: hidden; }
+body.menu-open .site-head { background: transparent; color: var(--chalk); box-shadow: none; }
+body.menu-open .site-head .logo .hub, body.menu-open .site-head .logo .slash { fill: var(--iron); stroke: var(--iron); }
+@media (min-width: 980px) {
+  .nav { display: flex; }
+  .head-cta { display: inline-flex; }
+  .menu-btn { display: none; }
+}
+
+/* ---------- hero ---------- */
+.hero { position: relative; color: var(--chalk); background: var(--iron); isolation: isolate; }
+.hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 30%; z-index: -2; }
+.hero::after {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(18,21,26,.62) 0%, rgba(18,21,26,.05) 26%, rgba(18,21,26,.2) 52%, rgba(18,21,26,.94) 100%),
+    linear-gradient(90deg, rgba(18,21,26,.72) 0%, rgba(18,21,26,0) 62%);
+}
+@media (max-width: 700px) { .hero::after { background: linear-gradient(180deg, rgba(18,21,26,.6) 0%, rgba(18,21,26,.15) 18%, rgba(18,21,26,.78) 46%, rgba(18,21,26,.96) 100%); } }
+.hero-in {
+  min-height: clamp(600px, 42vw + 260px, 860px);
+  padding-block: 132px 44px;
+  display: flex; flex-direction: column; justify-content: flex-end; gap: 28px;
+}
+.hero h1 span { display: block; }
+.hero h1 .out { color: transparent; -webkit-text-stroke: 1.5px var(--chalk); }
+.hero-row { display: grid; gap: 28px; align-items: end; }
+.hero-copy { display: grid; gap: 22px; }
+.hero-copy .lede { color: #D5D9DE; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.status {
+  display: grid; gap: 10px; padding: 18px 20px; min-width: 0;
+  background: rgba(18, 21, 26, .66); border: 1px solid var(--line-inv);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  font-size: .95rem;
+}
+.status-line { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--plate-green); flex: none; box-shadow: 0 0 0 4px rgba(46,158,91,.25); }
+.dot.closed { background: var(--plate-red); box-shadow: 0 0 0 4px rgba(216,58,52,.25); }
+.status small { display: block; font-family: var(--mono); font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; color: var(--mist); }
+.status a { color: var(--chalk); font-weight: 600; text-underline-offset: 4px; }
+@media (min-width: 900px) {
+  .hero-row { grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1 span { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
+  .hero h1 span:nth-child(2) { animation-delay: .09s; }
+  @keyframes rise { from { transform: translateY(26px); opacity: .0; } to { transform: none; opacity: 1; } }
+}
+
+/* ---------- numbers strip ---------- */
+.facts { background: var(--iron); color: var(--chalk); border-top: 1px solid var(--line-inv); }
+.facts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fact { padding: 26px 0; display: grid; gap: 4px; border-bottom: 1px solid var(--line-inv); }
+.fact:nth-child(odd) { padding-right: 16px; }
+.fact:nth-child(even) { padding-left: 20px; border-left: 1px solid var(--line-inv); }
+.fact:nth-last-child(-n+2) { border-bottom: 0; }
+.fact b { font-family: var(--display); font-weight: 800; font-size: clamp(2.4rem, 4.4vw, 3.6rem); line-height: 1; }
+.fact b small { font-size: .45em; font-weight: 600; margin-left: .15em; letter-spacing: .02em; }
+.fact span { font-size: .9rem; color: var(--mist); }
+@media (min-width: 820px) {
+  .facts-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .fact { border-bottom: 0; padding: 34px 0 34px 28px; border-left: 1px solid var(--line-inv); }
+  .fact:first-child { padding-left: 0; border-left: 0; }
+  .fact:nth-child(odd) { padding-right: 0; }
+}
+
+/* ---------- ticker ---------- */
+.ticker { background: var(--cobalt); color: #fff; overflow: hidden; padding-block: 14px; }
+.ticker-track { display: flex; width: max-content; gap: 0; }
+.ticker ul { display: flex; flex: none; }
+.ticker li { font-family: var(--display); font-weight: 800; font-size: 1.5rem; text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; padding-right: 2.2rem; }
+.ticker li::after { content: "/"; margin-left: 2.2rem; opacity: .55; }
+@media (prefers-reduced-motion: no-preference) {
+  .ticker-track { animation: slide 38s linear infinite; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+}
+
+/* ---------- sections ---------- */
+.section { padding-block: clamp(72px, 9vw, 136px); }
+.section-head { display: grid; gap: 18px; margin-bottom: clamp(36px, 5vw, 64px); }
+.dark { background: var(--iron); color: var(--chalk); }
+@media (min-width: 900px) {
+  .section-head.split { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: end; gap: 48px; }
+  .section-head.split .eyebrow { grid-column: 1 / -1; }
+}
+
+/* ---------- inside (benefits) ---------- */
+.inside-grid { display: grid; gap: 40px; }
+.spec { border-top: 1.5px solid var(--iron); }
+.spec li { display: grid; gap: 4px 24px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.spec h3 { font-size: 1.22rem; font-weight: 700; letter-spacing: -.01em; }
+.spec p { color: var(--steel); font-size: .98rem; max-width: 34em; }
+.spec .mono { font-size: .82rem; color: var(--cobalt); font-weight: 500; white-space: nowrap; padding-top: 6px; }
+@media (min-width: 620px) {
+  .spec li { grid-template-columns: minmax(0, 1fr) auto; }
+  .spec p { grid-column: 1; }
+  .spec .mono { grid-column: 2; grid-row: 1; text-align: right; }
+}
+.inside-photos { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; align-content: start; }
+.inside-photos figure { overflow: hidden; background: var(--chalk-2); }
+.inside-photos img { width: 100%; height: 100%; object-fit: cover; }
+.inside-photos .a { grid-column: 1 / -1; aspect-ratio: 4 / 3; }
+.inside-photos .b { grid-column: 1 / 4; aspect-ratio: 1 / 1; }
+.inside-photos .c { grid-column: 4 / -1; aspect-ratio: 1 / 1; background: var(--iron); color: var(--chalk); display: flex; flex-direction: column; justify-content: space-between; padding: 18px; }
+.inside-photos .c b { font-family: var(--display); font-weight: 900; font-size: clamp(2.6rem, 6vw, 4.4rem); line-height: .9; }
+.inside-photos .c span { font-size: .88rem; color: var(--mist); }
+@media (min-width: 980px) {
+  .inside-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 72px; }
+  .inside-photos { position: sticky; top: 104px; }
+}
+
+/* ---------- classes ---------- */
+.class-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+.class-card { position: relative; aspect-ratio: 3 / 4; overflow: hidden; color: var(--chalk); background: var(--iron-2); display: flex; flex-direction: column; justify-content: flex-end; text-decoration: none; isolation: isolate; }
+.class-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.class-card::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(18,21,26,.1) 30%, rgba(18,21,26,.92) 100%); }
+.class-card:hover img { transform: scale(1.05); }
+.class-body { padding: 22px; display: grid; gap: 10px; }
+.class-body h3 { font-family: var(--display); font-weight: 900; font-size: 2.3rem; line-height: .95; text-transform: uppercase; }
+.class-body p { font-size: .94rem; color: #D5D9DE; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-family: var(--mono); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; padding: 4px 8px; border: 1px solid var(--line-inv); background: rgba(18,21,26,.45); }
+@media (max-width: 560px) { .class-card { aspect-ratio: 4 / 4.2; } }
+
+/* ---------- timetable ---------- */
+.tt-controls { display: grid; gap: 16px; margin-bottom: 8px; }
+.days { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+.days::-webkit-scrollbar { display: none; }
+.day {
+  flex: 1 0 auto; min-width: 62px; padding: 10px 8px; cursor: pointer;
+  background: transparent; border: 1px solid var(--line-inv); color: var(--mist);
+  display: grid; gap: 2px; justify-items: center;
+  transition: background-color .15s, color .15s, border-color .15s;
+}
+.day b { font-family: var(--display); font-weight: 800; font-size: 1.5rem; line-height: 1; text-transform: uppercase; color: var(--chalk); }
+.day span { font-family: var(--mono); font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; }
+.day:hover { border-color: var(--chalk); }
+.day[aria-pressed="true"] { background: var(--chalk); border-color: var(--chalk); color: var(--steel); }
+.day[aria-pressed="true"] b { color: var(--iron); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { padding: 7px 14px; border-radius: 99px; border: 1px solid var(--line-inv); background: transparent; color: var(--mist); font-size: .86rem; font-weight: 500; cursor: pointer; transition: background-color .15s, color .15s, border-color .15s; }
+.chip:hover { color: var(--chalk); border-color: var(--chalk); }
+.chip[aria-pressed="true"] { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
+.tt-list { border-top: 1px solid var(--line-inv); }
+.slot { display: grid; grid-template-columns: 74px minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line-inv); }
+.slot time { font-family: var(--mono); font-size: 1.05rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+.slot h3 { font-size: 1.12rem; font-weight: 600; }
+.slot .meta { font-size: .86rem; color: var(--mist); }
+.slot .spots { display: none; font-family: var(--mono); font-size: .78rem; color: var(--mist); white-space: nowrap; }
+.slot .spots.low { color: var(--plate-yellow); }
+.slot.past { opacity: .42; }
+.tt-empty { padding: 28px 0; color: var(--mist); }
+.tt-foot { margin-top: 22px; font-size: .88rem; color: var(--mist); }
+@media (min-width: 760px) {
+  .tt-controls { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+  .slot { grid-template-columns: 96px minmax(0, 1fr) 130px 104px; padding: 20px 0; }
+  .slot .spots { display: block; }
+  .slot time { font-size: 1.15rem; }
+}
+
+/* ---------- memberships ---------- */
+.bill { display: inline-flex; padding: 4px; background: var(--chalk-2); border-radius: 99px; gap: 2px; justify-self: start; }
+.bill button { border: 0; background: transparent; padding: 9px 18px; border-radius: 99px; font-size: .9rem; font-weight: 600; cursor: pointer; color: var(--steel); display: inline-flex; gap: 8px; align-items: center; }
+.bill button[aria-pressed="true"] { background: var(--iron); color: var(--chalk); }
+.bill em { font-style: normal; font-family: var(--mono); font-size: .68rem; letter-spacing: .06em; text-transform: uppercase; color: var(--cobalt); }
+.bill button[aria-pressed="true"] em { color: var(--plate-yellow); }
+@media (min-width: 900px) { .section-head.split .bill { justify-self: end; } }
+.plans { display: grid; gap: 14px; align-items: stretch; }
+.plan { display: flex; flex-direction: column; gap: 22px; padding: 28px 26px 26px; background: #fff; border: 1px solid var(--line); min-width: 0; }
+.plan.feature { background: var(--iron); color: var(--chalk); border-color: var(--iron); }
+.plan-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.plate { display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; }
+.plate i { width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(circle, var(--chalk) 0 17%, var(--iron) 18% 30%, var(--pc) 31% 100%); flex: none; }
+.badge { font-family: var(--mono); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; padding: 5px 9px; background: var(--cobalt); color: #fff; }
+.plan h3 { font-family: var(--display); font-weight: 900; font-size: 2.6rem; line-height: .95; text-transform: uppercase; }
+.plan .for { color: var(--steel); font-size: .95rem; margin-top: 8px; }
+.plan.feature .for { color: var(--mist); }
+.price { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; padding-block: 18px; border-block: 1px solid var(--line); }
+.plan.feature .price { border-color: var(--line-inv); }
+.price b { font-family: var(--display); font-weight: 900; font-size: 4.4rem; line-height: .85; font-variant-numeric: tabular-nums; }
+.price span { font-size: .92rem; color: var(--steel); }
+.plan.feature .price span { color: var(--mist); }
+.price .billed { flex-basis: 100%; font-family: var(--mono); font-size: .74rem; margin-top: 6px; }
+.ticks { display: grid; gap: 11px; font-size: .96rem; flex: 1; align-content: start; }
+.ticks li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 10px; align-items: start; }
+.ticks li::before { content: ""; width: 12px; height: 7px; margin-top: 7px; border-left: 2px solid var(--cobalt); border-bottom: 2px solid var(--cobalt); transform: rotate(-45deg); }
+.plan.feature .ticks li::before { border-color: var(--plate-yellow); }
+.plan .btn { width: 100%; }
+.extras { margin-top: 14px; display: grid; gap: 0; border: 1px solid var(--line); background: var(--chalk); }
+.extra { padding: 18px 22px; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-bottom: 1px solid var(--line); }
+.extra:last-child { border-bottom: 0; }
+.extra b { font-weight: 600; }
+.extra span { color: var(--steel); font-size: .9rem; display: block; }
+.extra .mono { font-size: 1.05rem; font-weight: 500; white-space: nowrap; color: var(--iron); }
+.terms { margin-top: 22px; font-size: .9rem; color: var(--steel); max-width: 60em; }
+@media (min-width: 900px) {
+  .plans { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .extras { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .extra { border-bottom: 0; border-right: 1px solid var(--line); flex-direction: column; gap: 6px; }
+  .extra:last-child { border-right: 0; }
+}
+
+/* ---------- coaches ---------- */
+.coach-grid { display: grid; gap: 28px 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.coach figure { aspect-ratio: 4 / 5; overflow: hidden; background: var(--chalk-2); margin-bottom: 14px; }
+.coach img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.08); transition: filter .4s, transform .6s cubic-bezier(.2,.7,.2,1); }
+.coach:hover img { filter: none; transform: scale(1.03); }
+.coach h3 { font-family: var(--display); font-weight: 800; font-size: 1.7rem; line-height: 1; text-transform: uppercase; }
+.coach .role { font-size: .92rem; color: var(--steel); margin-top: 6px; }
+.coach .cred { font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--cobalt); margin-top: 8px; }
+@media (min-width: 900px) { .coach-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* ---------- members ---------- */
+.voice { position: relative; color: var(--chalk); background: var(--iron); isolation: isolate; }
+.voice-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 30%; z-index: -2; opacity: .5; }
+.voice::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(18,21,26,.96) 0%, rgba(18,21,26,.7) 55%, rgba(18,21,26,.35) 100%); }
+.voice blockquote { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(2rem, 4.6vw, 4rem); line-height: .98; max-width: 17em; text-wrap: balance; }
+.voice cite { display: block; margin-top: 22px; font-style: normal; font-size: .95rem; color: var(--mist); }
+.voice cite b { color: var(--chalk); font-weight: 600; }
+.logbook { margin-top: clamp(44px, 6vw, 80px); display: grid; gap: 0; border-top: 1px solid var(--line-inv); }
+.log { padding: 22px 0; border-bottom: 1px solid var(--line-inv); display: grid; gap: 6px; }
+.log .mono { font-size: 1.25rem; font-weight: 500; }
+.log .mono i { font-style: normal; color: var(--plate-yellow); padding-inline: .3em; }
+.log p { font-size: .92rem; color: var(--mist); }
+@media (min-width: 820px) {
+  .logbook { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .log { border-bottom: 0; padding: 26px 28px 0 0; }
+  .log + .log { padding-left: 28px; border-left: 1px solid var(--line-inv); }
+}
+
+/* ---------- trial ---------- */
+.trial { background: var(--cobalt); color: #fff; }
+.trial-grid { display: grid; gap: 40px; }
+.trial .lede { color: rgba(255,255,255,.86); }
+.steps { margin-top: 28px; display: grid; gap: 14px; counter-reset: s; }
+.steps li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 14px; align-items: start; counter-increment: s; }
+.steps li::before { content: counter(s); font-family: var(--mono); font-size: .82rem; width: 30px; height: 30px; border: 1.5px solid rgba(255,255,255,.7); border-radius: 50%; display: grid; place-items: center; }
+.steps b { display: block; font-weight: 600; }
+.steps span { color: rgba(255,255,255,.82); font-size: .95rem; }
+.form { background: var(--chalk); color: var(--iron); padding: clamp(22px, 3vw, 36px); display: grid; gap: 16px; align-content: start; }
+.form h3 { font-family: var(--display); font-weight: 900; font-size: 2.2rem; text-transform: uppercase; line-height: 1; }
+.field { display: grid; gap: 6px; min-width: 0; }
+.field label { font-family: var(--mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--steel); }
+.field input, .field select {
+  width: 100%; min-height: 50px; padding: 0 14px;
+  background: #fff; border: 1.5px solid var(--line); border-radius: 2px; font-size: 1rem;
+}
+.field input:focus, .field select:focus { outline: none; border-color: var(--cobalt); box-shadow: 0 0 0 3px rgba(35,70,245,.18); }
+.two { display: grid; gap: 16px; }
+@media (min-width: 560px) { .two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.form .note { font-size: .82rem; color: var(--steel); }
+.form .err { font-size: .88rem; color: var(--plate-red); font-weight: 500; }
+.done { display: grid; gap: 14px; }
+.done .mono { font-size: .86rem; padding: 14px 16px; background: #fff; border: 1px dashed var(--line); line-height: 1.7; }
+@media (min-width: 940px) { .trial-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; align-items: center; } }
+
+/* ---------- faq ---------- */
+.faq-grid { display: grid; gap: 36px; }
+.faq { border-top: 1.5px solid var(--iron); }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { list-style: none; cursor: pointer; padding: 22px 0; display: flex; justify-content: space-between; gap: 20px; align-items: center; font-size: 1.14rem; font-weight: 600; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; flex: none; width: 14px; height: 14px; background: linear-gradient(var(--iron), var(--iron)) center / 100% 2px no-repeat, linear-gradient(var(--iron), var(--iron)) center / 2px 100% no-repeat; transition: transform .2s; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { padding: 0 0 24px; color: var(--steel); max-width: 40em; }
+@media (min-width: 940px) { .faq-grid { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 72px; } }
+
+/* ---------- visit ---------- */
+.visit-grid { display: grid; gap: 0; }
+.visit-photo { min-height: 300px; position: relative; overflow: hidden; }
+.visit-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.visit-info { padding-block: clamp(56px, 7vw, 96px); display: grid; gap: 34px; align-content: center; }
+.hours { display: grid; gap: 0; border-top: 1px solid var(--line-inv); max-width: 420px; }
+.hours div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line-inv); }
+.hours dt { color: var(--mist); }
+.hours dd { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.hours .today dt, .hours .today dd { color: var(--plate-yellow); }
+.contact { display: grid; gap: 6px; font-size: 1.05rem; }
+.contact .mono { font-size: 1rem; user-select: all; }
+@media (min-width: 940px) {
+  .visit-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .visit-info { padding-left: 64px; padding-right: max(40px, env(safe-area-inset-right, 0px)); max-width: 640px; }
+  .visit-photo { min-height: 620px; }
+}
+@media (max-width: 939px) {
+  .visit-info { padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+}
+
+/* ---------- footer ---------- */
+.foot { background: var(--iron); color: var(--chalk); border-top: 1px solid var(--line-inv); padding-block: 56px calc(96px + env(safe-area-inset-bottom, 0px)); }
+.foot-word { font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: clamp(3.4rem, 17.5vw, 15rem); line-height: .8; letter-spacing: -.01em; color: transparent; -webkit-text-stroke: 1.5px rgba(241,242,238,.4); white-space: nowrap; margin-bottom: 44px; }
+.foot-cols { display: grid; gap: 32px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.foot-cols h4 { margin: 0 0 12px; font-family: var(--mono); font-size: .72rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--mist); }
+.foot-cols li { padding: 4px 0; }
+.foot-cols a { text-decoration: none; }
+.foot-cols a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.foot-base { margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--line-inv); display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; font-size: .84rem; color: var(--mist); }
+@media (min-width: 820px) { .foot-cols { grid-template-columns: 1.4fr repeat(3, minmax(0, 1fr)); } .foot { padding-bottom: 40px; } }
+
+/* ---------- mobile book bar ---------- */
+.bookbar {
+  position: fixed; inset: auto 0 0 0; z-index: 30;
+  background: var(--iron); color: var(--chalk); border-top: 1px solid var(--line-inv);
+  padding: 10px var(--gutter-r) calc(10px + env(safe-area-inset-bottom, 0px)) var(--gutter-l);
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  transform: translateY(110%); transition: transform .3s;
+}
+.bookbar.show { transform: none; }
+.bookbar span { font-size: .9rem; font-weight: 500; }
+@media (min-width: 820px) { .bookbar { display: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition-duration: .01ms !important; } }
+</style>
+<!--HEAD-END-->
+</head>
+<body>
+<!--BODY-START-->
+<header class="site-head" id="siteHead">
+  <div class="wrap head-in">
+    <a class="logo" href="#top" aria-label="Chalkhouse home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><circle class="disc" cx="32" cy="32" r="31"/><circle cx="32" cy="32" r="20" fill="none" stroke="#2346F5" stroke-width="8"/><circle class="hub" cx="32" cy="32" r="5.5" stroke="none"/><path class="slash" d="M12 52 L52 12" fill="none" stroke-width="4" stroke-linecap="round"/></svg>
+      <span class="logo-word">Chalkhouse</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#inside">The gym</a>
+      <a href="#classes">Classes</a>
+      <a href="#timetable">Timetable</a>
+      <a href="#memberships">Memberships</a>
+      <a href="#coaches">Coaches</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <a class="btn btn-primary btn-sm head-cta" href="#trial">Book a free session</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="mobile-menu on-dark" id="mobileMenu" hidden>
+  <nav aria-label="Mobile">
+    <a class="big" href="#inside">The gym</a>
+    <a class="big" href="#classes">Classes</a>
+    <a class="big" href="#timetable">Timetable</a>
+    <a class="big" href="#memberships">Memberships</a>
+    <a class="big" href="#coaches">Coaches</a>
+    <a class="big" href="#visit">Visit</a>
+  </nav>
+  <a class="btn btn-primary" href="#trial">Book a free session <span class="arr" aria-hidden="true">→</span></a>
+</div>
+
+<main id="top">
+  <section class="hero on-dark">
+    <img class="hero-img" src="images/hero.jpg" alt="A member presses a loaded barbell overhead inside a power rack" fetchpriority="high">
+    <div class="wrap hero-in">
+      <p class="eyebrow" style="color:#D5D9DE">Strength &amp; conditioning club · Foundry Lane</p>
+      <h1 class="display h-xl"><span>Lift heavy.</span><span class="out">Leave lighter.</span></h1>
+      <div class="hero-row">
+        <div class="hero-copy">
+          <p class="lede">Fourteen lifting platforms, coached classes from 5:30 in the morning and a sauna for afterwards. Come and train once before you decide anything.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#trial">Book a free session <span class="arr" aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" href="#memberships">See memberships</a>
+          </div>
+        </div>
+        <aside class="status" aria-label="Opening status">
+          <div>
+            <small>Right now</small>
+            <div class="status-line"><span class="dot" id="openDot"></span><span id="openText">Open today 5:00 – 23:00</span></div>
+          </div>
+          <div>
+            <small>Next class</small>
+            <div id="nextClass">Barbell Club · 17:30</div>
+          </div>
+          <a href="#timetable">Full timetable →</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="facts on-dark" aria-label="Chalkhouse in numbers">
+    <div class="wrap facts-grid">
+      <div class="fact"><b>14</b><span>lifting platforms, each with its own rack and bar</span></div>
+      <div class="fact"><b id="classCount">43</b><span>coached classes every week</span></div>
+      <div class="fact"><b>1,900<small>m²</small></b><span>of training floor on one level</span></div>
+      <div class="fact"><b>18<small>hrs</small></b><span>open every weekday, 5:00 to 23:00</span></div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <ul><li>Barbell Club</li><li>Engine</li><li>Kettle &amp; Carry</li><li>Unwind</li><li>Foundations</li><li>Open gym</li><li>Sauna &amp; plunge</li></ul>
+      <ul><li>Barbell Club</li><li>Engine</li><li>Kettle &amp; Carry</li><li>Unwind</li><li>Foundations</li><li>Open gym</li><li>Sauna &amp; plunge</li></ul>
+    </div>
+  </div>
+
+  <section class="section" id="inside">
+    <div class="wrap">
+      <div class="section-head split">
+        <p class="eyebrow">What you get</p>
+        <h2 class="display h-lg">Built for people who actually train</h2>
+        <p class="lede">No rows of machines facing a television. The floor is laid out around barbells, open space and coaches who know your name by week two.</p>
+      </div>
+      <div class="inside-grid">
+        <ul class="spec">
+          <li><h3>A rack you don't queue for</h3><span class="mono">14 platforms</span><p>Every platform has a power rack, a 20 kg and a 15 kg bar and its own set of calibrated plates. Even at 6pm the wait is rarely more than one set.</p></li>
+          <li><h3>Dumbbells that go all the way up</h3><span class="mono">2.5 – 60 kg</span><p>Two full runs in 2.5 kg steps, so progress never stalls on a missing pair. Kettlebells from 4 to 48 kg sit beside them.</p></li>
+          <li><h3>Room to move</h3><span class="mono">30 m turf lane</span><p>Sleds, sandbags, farmer's handles and ski and row ergs along an indoor sprint track. This is where Engine classes happen.</p></li>
+          <li><h3>Heat, cold, done</h3><span class="mono">85 °C / 8 °C</span><p>A twelve-seat cedar sauna and two cold plunge tubs, included with Club membership. Towels are on us.</p></li>
+          <li><h3>A coach on the floor, always</h3><span class="mono">Every open hour</span><p>Ask for a spot, a form check or a programme tweak. It's part of membership and you never have to book it.</p></li>
+          <li><h3>Your numbers, tracked</h3><span class="mono">Free member app</span><p>Log lifts, book classes and see your training history. Coaches read it before your session so they know where you left off.</p></li>
+        </ul>
+        <div class="inside-photos">
+          <figure class="a"><img src="images/floor-dumbbells.jpg" alt="Long rack of dumbbells on the gym floor" loading="lazy"></figure>
+          <figure class="b"><img src="images/floor-racks.jpg" alt="Squat racks and plate storage" loading="lazy"></figure>
+          <div class="c"><b>0</b><span>joining fees, lock-in contracts or sales calls. Ever.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark on-dark" id="classes">
+    <div class="wrap">
+      <div class="section-head split">
+        <p class="eyebrow">Coached classes</p>
+        <h2 class="display h-lg">Four ways to get after it</h2>
+        <p class="lede">Classes are capped at 14 so the coach can watch every rep. All of them scale, whether it's your first month or your tenth year.</p>
+      </div>
+      <div class="class-grid">
+        <a class="class-card" href="#timetable" data-pick="bar">
+          <img src="images/class-barbell.jpg" alt="Lifter setting up for a deadlift" loading="lazy">
+          <div class="class-body">
+            <div class="tags"><span class="tag">75 min</span><span class="tag">Strength</span></div>
+            <h3>Barbell Club</h3>
+            <p>Squat, press, deadlift and the Olympic lifts on a 12-week cycle. You'll leave with numbers written down.</p>
+          </div>
+        </a>
+        <a class="class-card" href="#timetable" data-pick="eng">
+          <img src="images/class-engine.jpg" alt="Athlete working battle ropes" loading="lazy">
+          <div class="class-body">
+            <div class="tags"><span class="tag">45 min</span><span class="tag">Conditioning</span></div>
+            <h3>Engine</h3>
+            <p>Sleds, ropes, ergs and intervals on the turf. Hard, short and finished before you can talk yourself out of it.</p>
+          </div>
+        </a>
+        <a class="class-card" href="#timetable" data-pick="kc">
+          <img src="images/class-kettle.jpg" alt="Athlete holding a kettlebell overhead from the floor" loading="lazy">
+          <div class="class-body">
+            <div class="tags"><span class="tag">50 min</span><span class="tag">Full body</span></div>
+            <h3>Kettle &amp; Carry</h3>
+            <p>Swings, get-ups and loaded carries. Builds the kind of strength that shows up when you move house.</p>
+          </div>
+        </a>
+        <a class="class-card" href="#timetable" data-pick="unw">
+          <img src="images/class-unwind.jpg" alt="Small group doing mat work in a bright studio" loading="lazy">
+          <div class="class-body">
+            <div class="tags"><span class="tag">50 min</span><span class="tag">Mobility</span></div>
+            <h3>Unwind</h3>
+            <p>Slow mat work for hips, shoulders and backs that spend the day at a desk. Your squat will thank you.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark on-dark" id="timetable" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">This week</p>
+        <h2 class="display h-lg">Timetable</h2>
+      </div>
+      <div class="tt-controls">
+        <div class="days" id="days" role="group" aria-label="Choose a day"></div>
+        <div class="chips" id="chips" role="group" aria-label="Filter by class"></div>
+      </div>
+      <div class="tt-list" id="ttList" aria-live="polite"></div>
+      <p class="tt-foot">Booking opens seven days ahead. New here? <a href="#trial">Your first class is free</a>, and Foundations is the best place to start.</p>
+    </div>
+  </section>
+
+  <section class="section" id="memberships">
+    <div class="wrap">
+      <div class="section-head split">
+        <p class="eyebrow">Memberships</p>
+        <h2 class="display h-lg">Pick your plate</h2>
+        <div class="bill" role="group" aria-label="Billing period">
+          <button type="button" id="billM" aria-pressed="true">Monthly</button>
+          <button type="button" id="billY" aria-pressed="false">Yearly <em>2 months free</em></button>
+        </div>
+      </div>
+      <div class="plans">
+        <article class="plan">
+          <div class="plan-top"><span class="plate" style="--pc:var(--plate-green)"><i></i>10 kg</span></div>
+          <div><h3>Off-Peak</h3><p class="for">For flexible schedules and quiet floors.</p></div>
+          <div class="price"><b data-m="39" data-y="33">$39</b><span>/ month</span><span class="billed" data-m="Billed monthly. Cancel any time." data-y="$390 billed once a year.">Billed monthly. Cancel any time.</span></div>
+          <ul class="ticks">
+            <li>Gym floor weekdays 10:00–16:00 and after 20:00</li>
+            <li>All day Saturday and Sunday</li>
+            <li>2 coached classes a month</li>
+            <li>Member app, lockers and showers</li>
+          </ul>
+          <a class="btn btn-ghost" href="#trial" data-plan="Off-Peak">Start with a free session</a>
+        </article>
+        <article class="plan feature on-dark">
+          <div class="plan-top"><span class="plate" style="--pc:var(--cobalt)"><i></i>20 kg</span><span class="badge">Most members</span></div>
+          <div><h3>Club</h3><p class="for">Everything, whenever we're open.</p></div>
+          <div class="price"><b data-m="59" data-y="49">$59</b><span>/ month</span><span class="billed" data-m="Billed monthly. Cancel any time." data-y="$590 billed once a year.">Billed monthly. Cancel any time.</span></div>
+          <ul class="ticks">
+            <li>Unlimited gym floor, all opening hours</li>
+            <li>Unlimited coached classes</li>
+            <li>Sauna and cold plunge, towels included</li>
+            <li>Four-session Foundations course</li>
+            <li>One guest pass every month</li>
+          </ul>
+          <a class="btn btn-primary" href="#trial" data-plan="Club">Start with a free session</a>
+        </article>
+        <article class="plan">
+          <div class="plan-top"><span class="plate" style="--pc:var(--plate-red)"><i></i>25 kg</span></div>
+          <div><h3>Coached</h3><p class="for">Club, plus a coach who owns your plan.</p></div>
+          <div class="price"><b data-m="119" data-y="99">$119</b><span>/ month</span><span class="billed" data-m="Billed monthly. Cancel any time." data-y="$1,190 billed once a year.">Billed monthly. Cancel any time.</span></div>
+          <ul class="ticks">
+            <li>Everything in Club</li>
+            <li>Personal programme, rewritten every 4 weeks</li>
+            <li>2 one-to-one sessions a month</li>
+            <li>Quarterly testing day: 1RM and body composition</li>
+            <li>Class booking opens 24 hours early</li>
+          </ul>
+          <a class="btn btn-ghost" href="#trial" data-plan="Coached">Start with a free session</a>
+        </article>
+      </div>
+      <div class="extras">
+        <div class="extra"><div><b>Day pass</b><span>Full access until close</span></div><span class="mono">$12</span></div>
+        <div class="extra"><div><b>10-visit card</b><span>Valid for six months</span></div><span class="mono">$95</span></div>
+        <div class="extra"><div><b>Students and under-21s</b><span>On any membership, with ID</span></div><span class="mono">20% off</span></div>
+      </div>
+      <p class="terms">No joining fee. Monthly memberships roll and end with 30 days' notice. Freeze for up to three months a year at no charge.</p>
+    </div>
+  </section>
+
+  <section class="section" id="coaches" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head split">
+        <p class="eyebrow">Coaches</p>
+        <h2 class="display h-lg">The people holding the clipboard</h2>
+        <p class="lede">Every coach here competes or has competed, and every one of them still remembers their first empty-bar squat.</p>
+      </div>
+      <div class="coach-grid">
+        <article class="coach">
+          <figure><img src="images/coach-1.jpg" alt="Coach Maya Okafor" loading="lazy"></figure>
+          <h3>Maya Okafor</h3>
+          <p class="role">Head coach · Engine</p>
+          <p class="cred">BSc Sport Science · 9 yrs</p>
+        </article>
+        <article class="coach">
+          <figure><img src="images/coach-2.jpg" alt="Coach Daniel Reyes" loading="lazy"></figure>
+          <h3>Daniel Reyes</h3>
+          <p class="role">Kettle &amp; Carry · Foundations</p>
+          <p class="cred">StrongFirst SFG II · 7 yrs</p>
+        </article>
+        <article class="coach">
+          <figure><img src="images/coach-3.jpg" alt="Coach Sana Mirza" loading="lazy"></figure>
+          <h3>Sana Mirza</h3>
+          <p class="role">Unwind · rehab and return to training</p>
+          <p class="cred">MSc Physiotherapy · 6 yrs</p>
+        </article>
+        <article class="coach">
+          <figure><img src="images/coach-4.jpg" alt="Coach Tom Lindqvist" loading="lazy"></figure>
+          <h3>Tom Lindqvist</h3>
+          <p class="role">Barbell Club · Olympic lifting</p>
+          <p class="cred">National-level lifter · 11 yrs</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section voice on-dark" id="members">
+    <img class="voice-img" src="images/quote.jpg" alt="" loading="lazy">
+    <div class="wrap">
+      <p class="eyebrow" style="margin-bottom:22px">From the logbook</p>
+      <blockquote>“I came in to lose a bit of weight. Fourteen months later I deadlift twice what I weigh and I've stopped caring about the scale.”</blockquote>
+      <cite><b>Priya N.</b> · Club member since 2025</cite>
+      <div class="logbook">
+        <div class="log"><span class="mono">60<i>→</i>140 kg</span><p>Priya's deadlift, in 14 months of Barbell Club.</p></div>
+        <div class="log"><span class="mono">0<i>→</i>8 reps</span><p>Marcus, 52, strict pull-ups after starting in Foundations.</p></div>
+        <div class="log"><span class="mono">8:41<i>→</i>7:12</span><p>Lena's 2 km row, across two Engine cycles.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section trial" id="trial">
+    <div class="wrap trial-grid">
+      <div>
+        <p class="eyebrow" style="color:rgba(255,255,255,.8);margin-bottom:18px">First session free</p>
+        <h2 class="display h-lg">Try it before you join</h2>
+        <p class="lede" style="margin-top:20px">One class or a full open-gym session, with a coach to show you round. No card details and nobody will chase you afterwards.</p>
+        <ol class="steps" style="padding:0;list-style:none">
+          <li><div><b>Tell us when suits</b><span>Pick a class or just a time of day.</span></div></li>
+          <li><div><b>We confirm by text</b><span>Usually within the hour, during opening times.</span></div></li>
+          <li><div><b>Turn up 10 minutes early</b><span>Flat shoes and a water bottle. We have the chalk.</span></div></li>
+        </ol>
+      </div>
+      <form class="form" id="trialForm" novalidate>
+        <h3>Book your free session</h3>
+        <div class="two">
+          <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="f-phone">Mobile number</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
+        </div>
+        <div class="two">
+          <div class="field"><label for="f-session">What would you like to try?</label>
+            <select id="f-session" name="session">
+              <option>Open gym with a coach</option>
+              <option>Foundations</option>
+              <option>Barbell Club</option>
+              <option>Engine</option>
+              <option>Kettle &amp; Carry</option>
+              <option>Unwind</option>
+            </select>
+          </div>
+          <div class="field"><label for="f-when">Best time for you</label>
+            <select id="f-when" name="when">
+              <option>Early morning (5:00–8:00)</option>
+              <option>Daytime (8:00–16:00)</option>
+              <option selected>Evening (16:00–21:00)</option>
+              <option>Weekend</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label for="f-goal">What are you training for?</label>
+          <select id="f-goal" name="goal">
+            <option>Get stronger</option>
+            <option>Lose fat</option>
+            <option>Build muscle</option>
+            <option>Get fitter for a sport</option>
+            <option>Come back from an injury</option>
+            <option>Not sure yet</option>
+          </select>
+        </div>
+        <p class="err" id="formErr" hidden></p>
+        <button class="btn btn-primary" type="submit">Request my session <span class="arr" aria-hidden="true">→</span></button>
+        <p class="note">Demo site: this form doesn't send your details anywhere.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap faq-grid">
+      <div class="section-head" style="margin-bottom:0;align-content:start">
+        <p class="eyebrow">Before you ask</p>
+        <h2 class="display h-lg">Good questions</h2>
+        <p class="lede">Something else? Ask at the front desk or call us. A person picks up.</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>I've never lifted before. Where do I start?</summary>
+          <p>With Foundations. Over four small-group sessions a coach teaches you to squat, press, hinge and carry safely, and writes you a simple first programme. It's included with Club and Coached memberships.</p>
+        </details>
+        <details>
+          <summary>Is there a joining fee or a contract?</summary>
+          <p>No joining fee. Monthly memberships roll month to month and end with 30 days' notice. Yearly memberships are paid once and give you twelve months for the price of ten.</p>
+        </details>
+        <details>
+          <summary>Can I freeze my membership?</summary>
+          <p>Yes, for up to three months in any year, free of charge. Travel, injury, exams, a new baby. Tell the front desk or do it in the app.</p>
+        </details>
+        <details>
+          <summary>Do I have to book classes?</summary>
+          <p>Yes, because they're capped at 14. Booking opens seven days ahead in the app. You can cancel up to two hours before without losing the spot from your allowance.</p>
+        </details>
+        <details>
+          <summary>When is it busiest?</summary>
+          <p>Weekdays from 17:30 to 19:30. If you want the floor almost to yourself, come between 10:00 and 16:00 or after 20:00.</p>
+        </details>
+        <details>
+          <summary>What should I bring?</summary>
+          <p>Flat-soled shoes, a water bottle and a padlock for your locker. Chalk, towels for the sauna and good coffee are here already.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark on-dark" id="visit">
+    <div class="visit-grid">
+      <div class="visit-photo"><img src="images/floor-wide.jpg" alt="The Chalkhouse training floor in the evening" loading="lazy"></div>
+      <div class="visit-info">
+        <div style="display:grid;gap:14px">
+          <p class="eyebrow">Find us</p>
+          <h2 class="display h-lg">Come and see it</h2>
+        </div>
+        <div class="contact">
+          <span>18 Foundry Lane, Unit 4</span>
+          <span style="color:var(--mist)">Two minutes from Canal Street station. Free parking behind the building.</span>
+          <span class="mono" style="margin-top:10px">(555) 014-2030</span>
+          <span class="mono">hello@chalkhouse.example</span>
+        </div>
+        <dl class="hours" id="hours">
+          <div data-d="1,2,3,4,5"><dt>Monday – Friday</dt><dd>5:00 – 23:00</dd></div>
+          <div data-d="6"><dt>Saturday</dt><dd>7:00 – 21:00</dd></div>
+          <div data-d="0"><dt>Sunday</dt><dd>8:00 – 20:00</dd></div>
+        </dl>
+        <div><a class="btn btn-light" href="#trial">Book a free session <span class="arr" aria-hidden="true">→</span></a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot on-dark">
+  <div class="wrap">
+    <div class="foot-word" aria-hidden="true">Chalkhouse</div>
+    <div class="foot-cols">
+      <div>
+        <a class="logo" href="#top" aria-label="Chalkhouse home">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><circle class="disc" cx="32" cy="32" r="31"/><circle cx="32" cy="32" r="20" fill="none" stroke="#2346F5" stroke-width="8"/><circle class="hub" cx="32" cy="32" r="5.5" stroke="none"/><path class="slash" d="M12 52 L52 12" fill="none" stroke-width="4" stroke-linecap="round"/></svg>
+          <span class="logo-word">Chalkhouse</span>
+        </a>
+        <p style="margin-top:14px;color:var(--mist);max-width:22em;font-size:.95rem">A strength and conditioning club for people who want to be coached, not sold to.</p>
+      </div>
+      <div><h4>Train</h4><ul><li><a href="#classes">Classes</a></li><li><a href="#timetable">Timetable</a></li><li><a href="#coaches">Coaches</a></li><li><a href="#inside">The gym</a></li></ul></div>
+      <div><h4>Join</h4><ul><li><a href="#memberships">Memberships</a></li><li><a href="#trial">Free session</a></li><li><a href="#faq">Questions</a></li><li><a href="#visit">Opening hours</a></li></ul></div>
+      <div><h4>Follow</h4><ul><li>Instagram</li><li>YouTube</li><li>Strava club</li></ul></div>
+    </div>
+    <div class="foot-base"><span>© 2026 Chalkhouse Strength Club. Demo website.</span><span>Photography from Unsplash</span></div>
+  </div>
+</footer>
+
+<div class="bookbar on-dark" id="bookbar">
+  <span>First session is free</span>
+  <a class="btn btn-primary btn-sm" href="#trial">Book now</a>
+</div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ----- header + mobile bar ----- */
+  var head = $('siteHead'), bar = $('bookbar'), trial = $('trial');
+  function onScroll() {
+    var y = window.scrollY || document.documentElement.scrollTop;
+    head.classList.toggle('solid', y > 60);
+    var t = trial.getBoundingClientRect();
+    var nearForm = t.top < window.innerHeight && t.bottom > 0;
+    bar.classList.toggle('show', y > 520 && !nearForm);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  var menuBtn = $('menuBtn'), menu = $('mobileMenu');
+  function setMenu(open) {
+    menu.hidden = !open;
+    menuBtn.setAttribute('aria-expanded', String(open));
+    document.body.classList.toggle('menu-open', open);
+  }
+  menuBtn.addEventListener('click', function () { setMenu(menu.hidden); });
+  menu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+
+  /* ----- timetable data ----- */
+  var CLASSES = {
+    bar: { name: 'Barbell Club', dur: 75, coach: 'Tom' },
+    eng: { name: 'Engine', dur: 45, coach: 'Maya' },
+    kc:  { name: 'Kettle & Carry', dur: 50, coach: 'Daniel' },
+    unw: { name: 'Unwind', dur: 50, coach: 'Sana' },
+    fnd: { name: 'Foundations', dur: 60, coach: 'Daniel' }
+  };
+  /* index 0 = Monday */
+  var WEEK = [
+    [['05:30','eng'],['06:30','bar'],['07:45','kc'],['12:15','eng'],['17:30','bar'],['18:00','fnd'],['18:45','eng'],['19:45','unw']],
+    [['05:30','eng'],['06:30','bar'],['07:45','unw'],['12:15','eng'],['17:30','bar'],['18:45','eng'],['19:45','kc']],
+    [['05:30','eng'],['06:30','bar'],['07:45','kc'],['12:15','eng'],['17:30','bar'],['18:00','fnd'],['18:45','eng'],['19:45','unw']],
+    [['05:30','eng'],['06:30','bar'],['07:45','unw'],['12:15','eng'],['17:30','bar'],['18:45','eng'],['19:45','kc']],
+    [['05:30','eng'],['06:30','bar'],['07:45','kc'],['12:15','eng'],['17:30','bar'],['18:45','eng']],
+    [['08:00','bar'],['09:30','eng'],['10:45','fnd'],['12:00','unw']],
+    [['09:00','eng'],['10:15','kc'],['11:30','unw']]
+  ];
+  /* opening hours by JS weekday (0 = Sunday), in minutes */
+  var HOURS = { 0: [480, 1200], 1: [300, 1380], 2: [300, 1380], 3: [300, 1380], 4: [300, 1380], 5: [300, 1380], 6: [420, 1260] };
+  var DAY_NAMES = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  var DAY_LONG = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+
+  var now = new Date();
+  var todayIdx = (now.getDay() + 6) % 7;
+  var nowMin = now.getHours() * 60 + now.getMinutes();
+  var toMin = function (t) { return +t.slice(0, 2) * 60 + +t.slice(3); };
+  var fmt = function (m) { var h = Math.floor(m / 60), mm = m % 60; return h + ':' + (mm < 10 ? '0' : '') + mm; };
+  function spotsLeft(d, i) { var v = (d * 7 + i * 5 + 3) % 11; return v > 8 ? 0 : v + 1; }
+
+  var total = WEEK.reduce(function (n, d) { return n + d.length; }, 0);
+  $('classCount').textContent = total;
+
+  /* ----- open now + next class ----- */
+  (function () {
+    var h = HOURS[now.getDay()], dot = $('openDot'), txt = $('openText');
+    if (nowMin >= h[0] && nowMin < h[1]) {
+      txt.textContent = 'Open now · until ' + fmt(h[1]);
+    } else {
+      dot.classList.add('closed');
+      var next = nowMin < h[0] ? h : HOURS[(now.getDay() + 1) % 7];
+      txt.textContent = 'Closed · opens ' + (nowMin < h[0] ? 'today ' : 'tomorrow ') + fmt(next[0]);
+    }
+    for (var off = 0; off < 7; off++) {
+      var d = (todayIdx + off) % 7, found = null;
+      for (var i = 0; i < WEEK[d].length; i++) {
+        if (off > 0 || toMin(WEEK[d][i][0]) > nowMin) { found = WEEK[d][i]; break; }
+      }
+      if (found) {
+        var label = off === 0 ? 'today' : off === 1 ? 'tomorrow' : DAY_LONG[d];
+        $('nextClass').textContent = CLASSES[found[1]].name + ' · ' + label + ' ' + found[0];
+        break;
+      }
+    }
+    var rows = document.querySelectorAll('#hours div');
+    rows.forEach(function (r) { if (r.dataset.d.split(',').indexOf(String(now.getDay())) > -1) r.classList.add('today'); });
+  })();
+
+  /* ----- timetable render ----- */
+  var selDay = todayIdx, selClass = 'all';
+  var daysEl = $('days'), chipsEl = $('chips'), list = $('ttList');
+
+  DAY_NAMES.forEach(function (n, i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'day'; b.dataset.i = i;
+    var off = (i - todayIdx + 7) % 7;
+    var dt = new Date(now); dt.setDate(now.getDate() + off);
+    b.innerHTML = '<b>' + n + '</b><span>' + (off === 0 ? 'Today' : dt.getDate() + ' ' + dt.toLocaleString('en', { month: 'short' })) + '</span>';
+    daysEl.appendChild(b);
+  });
+  [['all', 'All classes']].concat(Object.keys(CLASSES).map(function (k) { return [k, CLASSES[k].name]; })).forEach(function (c) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.dataset.k = c[0]; b.textContent = c[1];
+    chipsEl.appendChild(b);
+  });
+
+  function render() {
+    daysEl.querySelectorAll('.day').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.i === selDay)); });
+    chipsEl.querySelectorAll('.chip').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.k === selClass)); });
+    var html = '';
+    WEEK[selDay].forEach(function (s, i) {
+      if (selClass !== 'all' && s[1] !== selClass) return;
+      var c = CLASSES[s[1]], left = spotsLeft(selDay, i);
+      var past = selDay === todayIdx && toMin(s[0]) <= nowMin;
+      var spots = left === 0 ? 'Full' : left + (left === 1 ? ' spot left' : ' spots left');
+      html += '<div class="slot' + (past ? ' past' : '') + '">' +
+        '<time>' + s[0] + '</time>' +
+        '<div><h3>' + c.name.replace('&', '&amp;') + '</h3><div class="meta">' + c.dur + ' min · with ' + c.coach + '</div></div>' +
+        '<span class="spots' + (left > 0 && left <= 3 ? ' low' : '') + '">' + spots + '</span>' +
+        (past ? '<span class="meta">Finished</span>' :
+          '<a class="btn btn-sm ' + (left === 0 ? 'btn-ghost' : 'btn-light') + '" href="#trial" data-book="' + c.name.replace('&', '&amp;') + '">' + (left === 0 ? 'Waitlist' : 'Book') + '</a>') +
+        '</div>';
+    });
+    list.innerHTML = html || '<p class="tt-empty">No ' + CLASSES[selClass].name + ' on ' + DAY_LONG[selDay] + '. Try another day.</p>';
+  }
+  daysEl.addEventListener('click', function (e) { var b = e.target.closest('.day'); if (b) { selDay = +b.dataset.i; render(); } });
+  chipsEl.addEventListener('click', function (e) { var b = e.target.closest('.chip'); if (b) { selClass = b.dataset.k; render(); } });
+  render();
+
+  document.querySelectorAll('[data-pick]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      selClass = a.dataset.pick;
+      /* jump to the first day from today that runs this class */
+      for (var off = 0; off < 7; off++) {
+        var d = (todayIdx + off) % 7;
+        if (WEEK[d].some(function (s) { return s[1] === selClass; })) { selDay = d; break; }
+      }
+      render();
+    });
+  });
+
+  /* ----- billing toggle ----- */
+  var billM = $('billM'), billY = $('billY');
+  function setBill(yearly) {
+    billM.setAttribute('aria-pressed', String(!yearly));
+    billY.setAttribute('aria-pressed', String(yearly));
+    document.querySelectorAll('.price b').forEach(function (b) { b.textContent = '$' + (yearly ? b.dataset.y : b.dataset.m); });
+    document.querySelectorAll('.price .billed').forEach(function (s) { s.textContent = yearly ? s.dataset.y : s.dataset.m; });
+  }
+  billM.addEventListener('click', function () { setBill(false); });
+  billY.addEventListener('click', function () { setBill(true); });
+
+  /* ----- trial form ----- */
+  var form = $('trialForm'), sessionSel = $('f-session');
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-book]');
+    if (!a) return;
+    var want = a.dataset.book;
+    Array.prototype.forEach.call(sessionSel.options, function (o) { if (o.text === want) sessionSel.value = o.value; });
+  });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = $('f-name').value.trim(), phone = $('f-phone').value.trim(), err = $('formErr');
+    if (!name) { err.textContent = 'Add your name so we know who to expect.'; err.hidden = false; $('f-name').focus(); return; }
+    if (phone.replace(/\D/g, '').length < 7) { err.textContent = 'Add a mobile number we can text to confirm your session.'; err.hidden = false; $('f-phone').focus(); return; }
+    var first = name.split(' ')[0];
+    var box = document.createElement('div');
+    box.className = 'form done';
+    var h = document.createElement('h3'); h.textContent = 'See you soon, ' + first;
+    var p = document.createElement('p'); p.textContent = 'On the live site a coach would now text ' + phone + ' to confirm a time.';
+    var d = document.createElement('div'); d.className = 'mono';
+    d.textContent = sessionSel.value + ' · ' + $('f-when').value + ' · Goal: ' + $('f-goal').value.toLowerCase();
+    var n = document.createElement('p'); n.className = 'note'; n.textContent = 'Demo site: nothing was sent.';
+    box.appendChild(h); box.appendChild(p); box.appendChild(d); box.appendChild(n);
+    form.replaceWith(box);
+  });
+})();
+</script>
+<!--BODY-END-->
+</body>
+</html>
